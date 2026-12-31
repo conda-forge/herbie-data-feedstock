@@ -16,6 +16,8 @@ build:
   script: {{ PYTHON }} -m pip install . -vv --no-deps
   script_env:
     - PYTHONIOENCODING=utf8
+  entry_points:
+    - herbie = herbie.cli:main
 
 requirements:
   host:
@@ -28,14 +30,18 @@ requirements:
     - cartopy >=0.25.0
     - cfgrib >=0.9.15.1
     - curl
-    - eccodes >=2.45.0
+    - ipywidgets >=7.5.1,<9
     - matplotlib-base >=3.10.0
     - metpy >=1.7.1
     - numpy >=1.26.4
     - pandas >=2.2.3
+    - polars >=2.2.0
+    - pyarrow >=23.0.0
     - pyproj >=3.7
     - python >={{ python_min }}
+    - python-eccodes >=2.49.0
     - requests >=2.23.3
+    - rich >=14.3.3
     - scikit-learn >=1.8.0
     #- wgrib2  # [linux]
     - xarray >=2025.1.1
@@ -43,9 +49,13 @@ requirements:
 test:
   commands:
     #- pip check # diable since eccodeslibs requirement isn't on conda-forge
+    - herbie --help
+    - herbie show-versions
   imports:
     - herbie
     - herbie.models
+    - herbie.v2
+    - herbie.v2.models
   requires:
     - pip
     - python {{ python_min }}
