@@ -1,5 +1,5 @@
 {% set name = "herbie-data" %}
-{% set version = "2026.12.0" %}
+{% set version = "2027.1.0" %}
 {% set python_min = "3.11" %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: deac8a6a950243dca840bf0c9aa375f1b83f75e15ad8bda9e91026ed8aa95778
+  sha256: 932f03c39acf00175e535adcf5a75f69b3cb1640e2d18158d19f87268a717bad
 
 build:
   number: 0
